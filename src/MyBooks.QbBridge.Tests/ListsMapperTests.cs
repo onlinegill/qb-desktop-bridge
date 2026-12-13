@@ -60,11 +60,11 @@ public sealed class ListsMapperTests
         Assert.Equal("555-0100", acme.Phone);
         Assert.Equal("Net 30", acme.Terms); // resolved via TermsRef ListID
         Assert.NotNull(acme.Address);
-        Assert.Equal("1 Widget Way", acme.Address!["bill_line_1"]);
-        Assert.Equal("Springfield", acme.Address["bill_city"]);
-        Assert.Equal("IL", acme.Address["bill_state"]);
-        Assert.Equal("62701", acme.Address["bill_zip"]);
-        Assert.Equal("USA", acme.Address["bill_country"]);
+        Assert.Equal("1 Widget Way", acme.Address!["line1"]);
+        Assert.Equal("Springfield", acme.Address["city"]);
+        Assert.Equal("IL", acme.Address["region"]);
+        Assert.Equal("62701", acme.Address["postalCode"]);
+        Assert.Equal("USA", acme.Address["country"]);
 
         var kitchen = TestSupport.Contact(bundle, "customer-acme-widgets-kitchen-remodel");
         Assert.Equal("Kitchen Remodel", kitchen.DisplayName);

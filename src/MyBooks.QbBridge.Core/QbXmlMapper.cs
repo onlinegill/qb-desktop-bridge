@@ -512,6 +512,25 @@ public static partial class QbXmlMapper
             var addr = QbXml.Child(contactEl, addressElement);
             if (addr is null) return null;
             var result = new Dictionary<string, string>();
+            if (prefix == "bill")
+            {
+                // Canonical Maazan address keys (line1/line2/city/region/
+                // postalCode/country) so stored billing addresses render
+                // correctly everywhere; Addr3–5 fold into line2.
+                var line2Parts = new List<string>();
+                for (var i = 2; i <= 5; i++)
+                {
+                    var extra = QbXml.Text(addr, $"Addr{i}");
+                    if (!string.IsNullOrWhiteSpace(extra)) line2Parts.Add(extra.Trim());
+                }
+                Put(result, "line1", QbXml.Text(addr, "Addr1"));
+                if (line2Parts.Count > 0) result["line2"] = string.Join(" ", line2Parts);
+                Put(result, "city", QbXml.Text(addr, "City"));
+                Put(result, "region", QbXml.Text(addr, "State"));
+                Put(result, "postalCode", QbXml.Text(addr, "PostalCode"));
+                Put(result, "country", QbXml.Text(addr, "Country"));
+                return result.Count > 0 ? result : null;
+            }
             for (var i = 1; i <= 5; i++)
             {
                 var line = QbXml.Text(addr, $"Addr{i}");
