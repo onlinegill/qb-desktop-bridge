@@ -15,7 +15,7 @@
     <BillPaymentCheckQueryRs>
       <BillPaymentCheckRet>
         <TxnID>BP-1</TxnID><TxnDate>2026-02-10</TxnDate><RefNumber>BP-1</RefNumber>
-        <VendorRef><ListID>Vend-Mill</ListID><FullName>Millwork Ltd</FullName></VendorRef>
+        <PayeeEntityRef><ListID>Vend-Mill</ListID><FullName>Millwork Ltd</FullName></PayeeEntityRef>
         <BankAccountRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></BankAccountRef>
         <TotalAmount>3150.00</TotalAmount>
         <AppliedToTxnRet>

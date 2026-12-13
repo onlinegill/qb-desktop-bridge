@@ -154,7 +154,15 @@ public static partial class QbXmlMapper
             foreach (var el in Collect("TermsRet")) RegisterTerm(el);
             foreach (var el in Collect("ClassRet")) RegisterClass(el);
 
-            foreach (var el in SortByFullName(_allAccountEls)) RegisterAccount(el, new HashSet<string>(StringComparer.Ordinal));
+            foreach (var el in SortByFullName(_allAccountEls))
+            {
+                // QB's non-posting control accounts (Estimates, Purchase
+                // Orders, Sales Orders) hold no postings and have no bundle
+                // account type — emitting them fails import validation.
+                // Skip them; anything referencing one gets a stub as usual.
+                if (string.Equals(QbXml.Text(el, "AccountType")?.Trim(), "NonPosting", StringComparison.OrdinalIgnoreCase)) continue;
+                RegisterAccount(el, new HashSet<string>(StringComparer.Ordinal));
+            }
             foreach (var el in SortByFullName(_allCustomerEls)) RegisterCustomer(el, new HashSet<string>(StringComparer.Ordinal));
             foreach (var el in SortByFullName(_allVendorEls)) RegisterVendor(el, new HashSet<string>(StringComparer.Ordinal));
 

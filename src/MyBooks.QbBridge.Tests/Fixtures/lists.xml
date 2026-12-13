@@ -26,6 +26,7 @@
       <AccountRet><ListID>Acc-Rent</ListID><Name>Office Rent</Name><FullName>Office Rent</FullName><AccountNumber>6100</AccountNumber><AccountType>Expense</AccountType></AccountRet>
       <AccountRet><ListID>Acc-Supplies</ListID><Name>Office Supplies</Name><FullName>Office Supplies</FullName><AccountNumber>6200</AccountNumber><AccountType>Expense</AccountType></AccountRet>
       <AccountRet><ListID>Acc-Courier</ListID><Name>Courier Expense</Name><FullName>Courier Expense</FullName><AccountNumber>6300</AccountNumber><AccountType>Expense</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-Estimates</ListID><Name>Estimates</Name><FullName>Estimates</FullName><AccountType>NonPosting</AccountType></AccountRet>
     </AccountQueryRs>
     <CustomerQueryRs>
       <CustomerRet>

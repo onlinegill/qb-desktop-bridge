@@ -25,6 +25,8 @@ public sealed class ListsMapperTests
         Assert.Equal("cost_of_goods_sold", TestSupport.Account(bundle, "account-cost-of-goods-sold").Type);
         Assert.Equal("credit_card", TestSupport.Account(bundle, "account-business-credit-card").Type);
         Assert.Equal("quickbooks_desktop", bundle.Source);
+        // QB non-posting control accounts are skipped (no bundle type exists).
+        Assert.DoesNotContain(bundle.Accounts, a => a.Name == "Estimates");
     }
 
     [Fact]

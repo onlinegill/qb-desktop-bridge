@@ -121,6 +121,10 @@ public sealed class RequestsTests
         Assert.Contains("<GeneralSummaryReportQueryRq>", xml);
         Assert.Contains("<GeneralSummaryReportType>TrialBalance</GeneralSummaryReportType>", xml);
         Assert.Contains("<ReportPeriod><FromReportDate>2026-01-01</FromReportDate><ToReportDate>2026-12-31</ToReportDate></ReportPeriod>", xml);
+        // Accrual basis requested explicitly (QB default Trial Balance is Cash,
+        // which cannot tie to accrual postings), after the period block.
+        Assert.Contains("<ReportBasis>Accrual</ReportBasis>", xml);
+        Assert.True(xml.IndexOf("</ReportPeriod>", StringComparison.Ordinal) < xml.IndexOf("<ReportBasis>", StringComparison.Ordinal));
         Assert.DoesNotContain("<ReportQueryRq>", xml);
     }
 

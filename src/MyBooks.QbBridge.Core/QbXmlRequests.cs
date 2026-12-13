@@ -131,7 +131,11 @@ public static class QbXmlRequests
     /// the Trial Balance is a General Summary report type.
     /// </summary>
     public static string TrialBalanceQuery(string? fromDate = null, string? toDate = null) =>
-        Wrap($"<GeneralSummaryReportQueryRq><GeneralSummaryReportType>TrialBalance</GeneralSummaryReportType>{ReportPeriod(fromDate, toDate)}</GeneralSummaryReportQueryRq>");
+        // ReportBasis Accrual is essential: QB's default Trial Balance is
+        // CASH basis, which cannot tie to the accrual ledger postings
+        // (receivables differ). Element order per qbXML schema:
+        // type → period (ReportCoreFilter) → … → ReportBasis (last).
+        Wrap($"<GeneralSummaryReportQueryRq><GeneralSummaryReportType>TrialBalance</GeneralSummaryReportType>{ReportPeriod(fromDate, toDate)}<ReportBasis>Accrual</ReportBasis></GeneralSummaryReportQueryRq>");
 
     /// <summary>
     /// A/R or A/P aging summary check figure (`ARAgingSummary` /

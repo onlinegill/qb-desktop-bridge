@@ -472,7 +472,10 @@ public static partial class QbXmlMapper
         {
             var header = ParseHeader(el, "bill_payment");
             if (header is null) return;
-            var (vendListId, vendFullName) = QbXml.Ref(el, "VendorRef");
+            // Real QB24 bill-payment checks name the payee in PayeeEntityRef;
+            // VendorRef is the older/alternate surface.
+            var (vendListId, vendFullName) = QbXml.Ref(el, "PayeeEntityRef");
+            if (vendListId is null && vendFullName is null) (vendListId, vendFullName) = QbXml.Ref(el, "VendorRef");
             var vendor = vendListId is not null || vendFullName is not null
                 ? EnsureVendor(vendListId, vendFullName)
                 : null;
