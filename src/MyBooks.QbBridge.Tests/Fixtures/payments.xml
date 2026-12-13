@@ -12,8 +12,8 @@
         </AppliedToTxnRet>
       </ReceivePaymentRet>
     </ReceivePaymentQueryRs>
-    <BillPaymentQueryRs>
-      <BillPaymentRet>
+    <BillPaymentCheckQueryRs>
+      <BillPaymentCheckRet>
         <TxnID>BP-1</TxnID><TxnDate>2026-02-10</TxnDate><RefNumber>BP-1</RefNumber>
         <VendorRef><ListID>Vend-Mill</ListID><FullName>Millwork Ltd</FullName></VendorRef>
         <BankAccountRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></BankAccountRef>
@@ -21,7 +21,7 @@
         <AppliedToTxnRet>
           <TxnID>BILL-1</TxnID><TxnType>Bill</TxnType><RefNumber>B-77</RefNumber><Amount>3150.00</Amount>
         </AppliedToTxnRet>
-      </BillPaymentRet>
-    </BillPaymentQueryRs>
+      </BillPaymentCheckRet>
+    </BillPaymentCheckQueryRs>
   </QBOPResponse>
 </QBXML>

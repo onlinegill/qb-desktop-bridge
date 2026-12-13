@@ -42,6 +42,7 @@ public static partial class QbXmlMapper
                 ("VendorCreditRet", "vendor_credit"),
                 ("ItemReceiptRet", "item_receipt"),
                 ("BillPaymentRet", "bill_payment"),
+                ("BillPaymentCheckRet", "bill_payment"),
                 ("CheckRet", "check"),
                 ("CreditCardChargeRet", "credit_card_charge"),
                 ("CreditCardCreditRet", "credit_card_credit"),

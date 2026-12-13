@@ -104,7 +104,7 @@ public static class Exporter
                     ("credit-memo", "CreditMemoQueryRq"),
                     ("receive-payment", "ReceivePaymentQueryRq"),
                     ("bill", "BillQueryRq"),
-                    ("bill-payment", "BillPaymentQueryRq"),
+                    ("bill-payment", "BillPaymentCheckQueryRq"),
                     ("check", "CheckQueryRq"),
                     ("credit-card-charge", "CreditCardChargeQueryRq"),
                     ("credit-card-credit", "CreditCardCreditQueryRq"),
