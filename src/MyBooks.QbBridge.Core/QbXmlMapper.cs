@@ -617,6 +617,19 @@ public static partial class QbXmlMapper
                 return EnsureAccountByListOrName(acctListId, acctFullName, hint).Ref;
             }
 
+            // QB24 service/non-inventory/other-charge items carry their ONE
+            // account inside SalesOrPurchase/AccountRef (no top-level
+            // Income/ExpenseAccountRef) — it serves as both the sales income
+            // account and the purchase expense account for those types.
+            var sopEl = QbXml.Child(el, "SalesOrPurchase");
+            string? salesOrPurchaseAccountRef(string? hint)
+            {
+                if (sopEl is null) return null;
+                var (acctListId, acctFullName) = QbXml.Ref(sopEl, "AccountRef");
+                if (acctListId is null && acctFullName is null) return null;
+                return EnsureAccountByListOrName(acctListId, acctFullName, hint).Ref;
+            }
+
             var priceTypes = type is "service" or "non_inventory" or "inventory" or "other_charge";
             var info = new ItemInfo
             {
@@ -626,7 +639,8 @@ public static partial class QbXmlMapper
                     Type = type,
                     Name = fullName,
                     Description = QbXml.FirstText(el, "Desc", "SalesDesc", "SalesDescription", "Description"),
-                    SalesPrice = priceTypes ? MoneyText.ParseDecimal(QbXml.FirstText(el, "SalesPrice", "Price")) : null,
+                    SalesPrice = priceTypes ? (MoneyText.ParseDecimal(QbXml.FirstText(el, "SalesPrice", "Price"))
+                        ?? MoneyText.ParseDecimal(sopEl is null ? null : QbXml.Text(sopEl, "Price"))) : null,
                     PurchaseCost = MoneyText.ParseDecimal(QbXml.FirstText(el, "PurchaseCost", "Cost")),
                     Taxable = TaxableOf(el),
                     IsStub = false,
@@ -635,8 +649,8 @@ public static partial class QbXmlMapper
                 ExpenseAccountListId = TextOfRef(el, "ExpenseAccountRef"),
                 AssetAccountListId = TextOfRef(el, "AssetAccountRef"),
             };
-            info.Item.IncomeAccountRef = accountRefOf("IncomeAccountRef", "income");
-            info.Item.ExpenseAccountRef = accountRefOf("ExpenseAccountRef", "expense");
+            info.Item.IncomeAccountRef = accountRefOf("IncomeAccountRef", "income") ?? salesOrPurchaseAccountRef("income");
+            info.Item.ExpenseAccountRef = accountRefOf("ExpenseAccountRef", "expense") ?? salesOrPurchaseAccountRef("expense");
             info.AssetAccountRef = accountRefOf("AssetAccountRef", "other_current_asset");
 
             _b.ItemsList.Add(info.Item);

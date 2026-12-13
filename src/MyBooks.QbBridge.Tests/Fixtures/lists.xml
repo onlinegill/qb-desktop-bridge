@@ -62,8 +62,7 @@
     <ItemQueryRs>
       <ServiceItemRet>
         <ListID>Item-Svc</ListID><Name>Consulting Hours</Name><FullName>Consulting Hours</FullName>
-        <Desc>Hourly consulting</Desc><SalesPrice>85.00</SalesPrice>
-        <IncomeAccountRef><ListID>Acc-Income</ListID><FullName>Consulting Income</FullName></IncomeAccountRef>
+        <SalesOrPurchase><Desc>Hourly consulting</Desc><Price>85.00</Price><AccountRef><ListID>Acc-Income</ListID><FullName>Consulting Income</FullName></AccountRef></SalesOrPurchase>
         <TaxCodeRef><ListID>TaxCode-Tax</ListID><FullName>Tax</FullName></TaxCodeRef>
       </ServiceItemRet>
       <ItemInventoryRet>
