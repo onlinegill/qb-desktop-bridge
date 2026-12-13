@@ -12,6 +12,16 @@
           <Amount>250.00</Amount><Memo>Paper stock</Memo>
         </ExpenseLineRet>
       </CheckRet>
+      <CheckRet>
+        <TxnID>CHK-AP</TxnID><TxnDate>2026-03-03</TxnDate><RefNumber>1043</RefNumber>
+        <AccountRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></AccountRef>
+        <PayeeEntityRef><ListID>Vend-Mill</ListID><FullName>Millwork Ltd</FullName></PayeeEntityRef>
+        <Amount>250.00</Amount>
+        <ExpenseLineRet>
+          <AccountRef><ListID>Acc-AP</ListID><FullName>Accounts Payable</FullName></AccountRef>
+          <Amount>250.00</Amount>
+        </ExpenseLineRet>
+      </CheckRet>
     </CheckQueryRs>
     <CreditCardChargeQueryRs>
       <CreditCardChargeRet>

@@ -162,6 +162,12 @@ public sealed class TransactionsMapperTests
         Assert.Contains(check.Lines, l => l.AccountRef == "account-checking" && l.Credit == "250.00");
         Assert.Contains(check.Lines, l => l.AccountRef == "account-office-supplies" && l.Debit == "250.00");
 
+        // AP-coded check expense line: payee (PayeeEntityRef) becomes the vendor.
+        var apCheck = TestSupport.TxnByRef(bundle, "check-1043");
+        Assert.Equal("vendor-millwork-ltd", apCheck.ContactRef);
+        var apLine = Assert.Single(apCheck.Lines, l => l.AccountRef == "account-accounts-payable");
+        Assert.Equal("vendor-millwork-ltd", apLine.VendorRef);
+
         var charge = TestSupport.TxnByRef(bundle, "credit_card_charge-ccc-1");
         Assert.Contains(charge.Lines, l => l.AccountRef == "account-business-credit-card" && l.Credit == "75.25");
         Assert.Contains(charge.Lines, l => l.Debit == "75.25");

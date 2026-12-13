@@ -134,6 +134,9 @@ public sealed class RequestsTests
         // Accrual basis requested explicitly (QB default Trial Balance is Cash,
         // which cannot tie to accrual postings), after the period block.
         Assert.Contains("<ReportBasis>Accrual</ReportBasis>", xml);
+        // No explicit bounds → full-history macro (QB default period is
+        // current-year-to-date, which can never tie to a full-history import).
+        Assert.Contains("<ReportDateMacro>All</ReportDateMacro>", QbXmlRequests.TrialBalanceQuery());
         Assert.True(xml.IndexOf("</ReportPeriod>", StringComparison.Ordinal) < xml.IndexOf("<ReportBasis>", StringComparison.Ordinal));
         Assert.DoesNotContain("<ReportQueryRq>", xml);
     }

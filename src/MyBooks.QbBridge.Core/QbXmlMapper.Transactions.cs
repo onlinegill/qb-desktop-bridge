@@ -558,16 +558,34 @@ public static partial class QbXmlMapper
                 _b.Warn("warning", $"{bundleType} {header.Number ?? header.TxnId ?? ""} names no account; a stub account was created.", header.Source);
             }
 
+            // Real QB24 checks name the payee in PayeeEntityRef.
+            var (payeeListId, payeeFullName) = QbXml.Ref(el, "PayeeEntityRef");
+            if (payeeListId is null && payeeFullName is null) (payeeListId, payeeFullName) = QbXml.Ref(el, "PayeeRef");
+            if (payeeListId is null && payeeFullName is null) (payeeListId, payeeFullName) = QbXml.Ref(el, "EntityRef");
             ImportContact? payee = null;
-            var payeeEl = QbXml.Child(el, "PayeeRef") ?? QbXml.Child(el, "EntityRef");
-            if (payeeEl is not null)
+            if (payeeListId is not null || payeeFullName is not null)
             {
-                payee = ResolvePayee(QbXml.Text(payeeEl, "ListID"), QbXml.Text(payeeEl, "FullName"));
+                payee = ResolvePayee(payeeListId, payeeFullName);
             }
 
             var lines = new List<ImportLine>();
             AddLine(lines, mainAccount.Ref, mainSigned);
             lines.AddRange(details);
+
+            // AP-coded expense lines must carry a vendor (subledger rule);
+            // when the line itself names none, the check's payee is the vendor.
+            if (payeeListId is not null || payeeFullName is not null)
+            {
+                var apVendorRef = payee?.Kind == "vendor" ? payee.Ref : EnsureVendor(payeeListId, payeeFullName).Ref;
+                foreach (var l in lines)
+                {
+                    if (string.IsNullOrEmpty(l.VendorRef)
+                        && _b.AccountsList.FirstOrDefault(a => a.Ref == l.AccountRef)?.Type == "accounts_payable")
+                    {
+                        l.VendorRef = apVendorRef;
+                    }
+                }
+            }
             BalanceWithPlug(lines, StubAccountNamed("Unclassified Expense", "expense").Ref, "Unclassified Expense",
                 $"{bundleType} {header.Number ?? header.TxnId ?? ""}".Trim(), header.Source);
             FinishTxn(header, lines, payee?.Ref);

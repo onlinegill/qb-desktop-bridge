@@ -138,7 +138,12 @@ public static class QbXmlRequests
         // CASH basis, which cannot tie to the accrual ledger postings
         // (receivables differ). Element order per qbXML schema:
         // type → period (ReportCoreFilter) → … → ReportBasis (last).
-        Wrap($"<GeneralSummaryReportQueryRq><GeneralSummaryReportType>TrialBalance</GeneralSummaryReportType>{ReportPeriod(fromDate, toDate)}<ReportBasis>Accrual</ReportBasis></GeneralSummaryReportQueryRq>");
+        // With no explicit bounds, ReportDateMacro All gives the
+        // full-history TB (QB's default period is current-year-to-date,
+        // which can never tie to a full-history import).
+        Wrap(fromDate is null && toDate is null
+            ? "<GeneralSummaryReportQueryRq><GeneralSummaryReportType>TrialBalance</GeneralSummaryReportType><ReportDateMacro>All</ReportDateMacro><ReportBasis>Accrual</ReportBasis></GeneralSummaryReportQueryRq>"
+            : $"<GeneralSummaryReportQueryRq><GeneralSummaryReportType>TrialBalance</GeneralSummaryReportType>{ReportPeriod(fromDate, toDate)}<ReportBasis>Accrual</ReportBasis></GeneralSummaryReportQueryRq>");
 
     /// <summary>
     /// A/R or A/P aging summary check figure (`ARAgingSummary` /
