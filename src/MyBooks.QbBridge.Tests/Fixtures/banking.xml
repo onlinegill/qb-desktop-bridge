@@ -56,8 +56,8 @@
     <TransferQueryRs>
       <TransferRet>
         <TxnID>TR-1</TxnID><TxnDate>2026-03-10</TxnDate><RefNumber>TR-1</RefNumber>
-        <FromAccountRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></FromAccountRef>
-        <ToAccountRef><ListID>Acc-Savings</ListID><FullName>Savings</FullName></ToAccountRef>
+        <TransferFromAccountRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></TransferFromAccountRef>
+        <TransferToAccountRef><ListID>Acc-Savings</ListID><FullName>Savings</FullName></TransferToAccountRef>
         <Amount>500.00</Amount><Memo>Move to savings</Memo>
       </TransferRet>
     </TransferQueryRs>

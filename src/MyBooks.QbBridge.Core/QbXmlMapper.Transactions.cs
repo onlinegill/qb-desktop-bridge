@@ -657,8 +657,12 @@ public static partial class QbXmlMapper
         {
             var header = ParseHeader(el, "transfer");
             if (header is null) return;
-            var (fromListId, fromFullName) = QbXml.Ref(el, "FromAccountRef");
-            var (toListId, toFullName) = QbXml.Ref(el, "ToAccountRef");
+            // Real QB24 names are TransferFromAccountRef/TransferToAccountRef;
+            // From/ToAccountRef kept as fallback for older surfaces.
+            var (fromListId, fromFullName) = QbXml.Ref(el, "TransferFromAccountRef");
+            if (fromListId is null && fromFullName is null) (fromListId, fromFullName) = QbXml.Ref(el, "FromAccountRef");
+            var (toListId, toFullName) = QbXml.Ref(el, "TransferToAccountRef");
+            if (toListId is null && toFullName is null) (toListId, toFullName) = QbXml.Ref(el, "ToAccountRef");
             if ((fromListId is null && fromFullName is null) || (toListId is null && toFullName is null))
             {
                 _b.Warn("error", $"transfer {header.Number ?? header.TxnId ?? ""} does not name both accounts and was skipped.", header.Source);
@@ -681,14 +685,17 @@ public static partial class QbXmlMapper
 
             var lines = new List<ImportLine>();
             var candidates = new List<XElement>();
+            // Real QB24: JournalDebitLine/JournalCreditLine as DIRECT children
+            // of JournalEntryRet (no Ret suffix, no wrapper). The Ret/wrapper
+            // forms are kept for older surfaces.
             foreach (var child in el.Elements())
             {
-                if (child.Name.LocalName == "JournalLineRet")
+                if (child.Name.LocalName is "JournalLineRet" or "JournalLine")
                 {
                     candidates.AddRange(child.Elements().Where(c =>
-                        c.Name.LocalName is "JournalDebitLineRet" or "JournalCreditLineRet"));
+                        c.Name.LocalName is "JournalDebitLineRet" or "JournalCreditLineRet" or "JournalDebitLine" or "JournalCreditLine"));
                 }
-                else if (child.Name.LocalName is "JournalDebitLineRet" or "JournalCreditLineRet")
+                else if (child.Name.LocalName is "JournalDebitLineRet" or "JournalCreditLineRet" or "JournalDebitLine" or "JournalCreditLine")
                 {
                     candidates.Add(child);
                 }

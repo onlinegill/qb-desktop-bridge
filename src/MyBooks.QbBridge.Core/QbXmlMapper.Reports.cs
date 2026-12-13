@@ -212,6 +212,9 @@ public static partial class QbXmlMapper
         private void MapTrialBalanceRows(ReportTable table)
         {
             var accountIdx = FindColumn(table.Columns, c => Slug.NormalizeNameKey(c).Contains("account"));
+            // QB24 leaves the account column's title EMPTY (ColType Label only);
+            // in a trial balance the first column is always the account.
+            if (accountIdx < 0 && table.Columns.Count > 0) accountIdx = 0;
             var debitIdx = FindColumn(table.Columns, c => Slug.NormalizeNameKey(c).Contains("debit"));
             var creditIdx = FindColumn(table.Columns, c => Slug.NormalizeNameKey(c).Contains("credit"));
             var balanceIdx = FindColumn(table.Columns, c => Slug.NormalizeNameKey(c) is "balance" or "amount");
@@ -287,6 +290,9 @@ public static partial class QbXmlMapper
                 var n = Slug.NormalizeNameKey(c);
                 return n.Contains("customer") || n.Contains("vendor") || n == "name" || n.Contains("payee");
             });
+            // QB24 aging summaries leave the name column's title empty too;
+            // the first column is always the contact name.
+            if (nameIdx < 0 && table.Columns.Count > 0) nameIdx = 0;
             var totalIdx = FindColumn(table.Columns, c =>
             {
                 var n = Slug.NormalizeNameKey(c);
