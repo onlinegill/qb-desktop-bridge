@@ -133,7 +133,11 @@ public sealed class QbComSession : IDisposable
         {
             try
             {
-                var result = _rp.ProcessRequest(_ticket, requestXml, attempts[i]);
+                // QBXMLRP2's ProcessRequest takes exactly (ticket, request) —
+                // the qbXML version travels in the request's own
+                // <?qbxml version="…"?> declaration, not a third argument.
+                // (Passing a third argument throws on every call.)
+                var result = _rp.ProcessRequest(_ticket, WithVersion(requestXml, attempts[i]));
                 var response = result?.ToString() ?? "";
                 var isLast = i == attempts.Count - 1;
                 if (isLast) return response;
@@ -149,6 +153,18 @@ public sealed class QbComSession : IDisposable
             }
         }
         throw new QbComException(step, "ProcessRequest failed on every qbXML version attempt.", lastError);
+    }
+
+    /// <summary>Rewrite the `&lt;?qbxml version="…"?&gt;` declaration value, if present.</summary>
+    private static string WithVersion(string requestXml, string version)
+    {
+        const string marker = "<?qbxml version=\"";
+        var start = requestXml.IndexOf(marker, StringComparison.Ordinal);
+        if (start < 0) return requestXml;
+        var valueStart = start + marker.Length;
+        var valueEnd = requestXml.IndexOf('"', valueStart);
+        if (valueEnd < 0) return requestXml;
+        return string.Concat(requestXml.AsSpan(0, valueStart), version, requestXml.AsSpan(valueEnd));
     }
 
     private static bool LooksSuccessful(string response) =>

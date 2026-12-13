@@ -11,10 +11,17 @@ namespace MyBooks.QbBridge.Core;
 /// </summary>
 public static class QbXmlRequests
 {
-    /// <summary>Wrap a request body in the QBXML envelope.</summary>
-    public static string Wrap(string inner) =>
+    /// <summary>
+    /// Wrap a request body in the QBXML envelope. Shape verified against a
+    /// live QuickBooks 24 SDK: an XML declaration, a `&lt;?qbxml version?&gt;`
+    /// processing instruction, and the query inside `QBXMLMsgsRq`.
+    /// (An earlier build wrapped queries in `&lt;QBOPRq&gt;` with no qbxml
+    /// version declaration, which QuickBooks rejects.)
+    /// </summary>
+    public static string Wrap(string inner, string version = "13.0") =>
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
-        "<QBXML><QBOPRq>" + inner + "</QBOPRq></QBXML>";
+        $"<?qbxml version=\"{version}\"?>" +
+        "<QBXML><QBXMLMsgsRq onError=\"stopOnError\">" + inner + "</QBXMLMsgsRq></QBXML>";
 
     private static string Esc(string value) => SecurityElement.Escape(value) ?? value;
 

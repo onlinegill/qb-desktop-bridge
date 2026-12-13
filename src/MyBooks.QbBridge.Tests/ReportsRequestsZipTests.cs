@@ -54,6 +54,19 @@ public sealed class RequestsTests
     }
 
     [Fact]
+    public void Wrap_UsesVersionedQbxmlMsgsEnvelope()
+    {
+        // Live-QB24-verified shape: qbxml version declaration + QBXMLMsgsRq
+        // (an earlier QBOPRq/no-declaration envelope was rejected by QB).
+        var xml = QbXmlRequests.Wrap("<AccountQueryRq/>");
+        Assert.Contains("<?qbxml version=\"13.0\"?>", xml);
+        Assert.Contains("<QBXML><QBXMLMsgsRq onError=\"stopOnError\">", xml);
+        Assert.Contains("<AccountQueryRq/>", xml);
+        Assert.Contains("</QBXMLMsgsRq></QBXML>", xml);
+        Assert.DoesNotContain("QBOPRq", xml);
+    }
+
+    [Fact]
     public void ListQuery_ContinuePageCarriesIteratorId()
     {
         var xml = QbXmlRequests.ListQuery("AccountQueryRq", 250, "{ABC-123}");
