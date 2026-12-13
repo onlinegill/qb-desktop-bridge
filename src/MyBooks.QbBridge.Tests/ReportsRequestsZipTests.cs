@@ -113,6 +113,16 @@ public sealed class RequestsTests
     }
 
     [Fact]
+    public void TransactionQuery_TransferOmitsIncludeLineItems()
+    {
+        // QB24 rejects IncludeLineItems on TransferQueryRq (parse error);
+        // transfers are single-amount records with no lines to include.
+        var xml = QbXmlRequests.TransactionQuery("TransferQueryRq", null, null, 250);
+        Assert.Contains("<TransferQueryRq iterator=\"Start\">", xml);
+        Assert.DoesNotContain("IncludeLineItems", xml);
+    }
+
+    [Fact]
     public void TrialBalanceQuery_UsesGeneralSummaryShape()
     {
         // No ReportQueryRq exists in qbXML: Trial Balance is a General

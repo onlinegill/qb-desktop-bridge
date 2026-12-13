@@ -104,7 +104,10 @@ public static class QbXmlRequests
             if (toDate is not null) sb.Append($"<ToTxnDate>{Esc(toDate)}</ToTxnDate>");
             sb.Append("</TxnDateRangeFilter>");
         }
-        sb.Append("<IncludeLineItems>true</IncludeLineItems>");
+        // TransferQueryRq has no line items on QB24 - IncludeLineItems is a
+        // parse error there (found live; harmless to omit, transfers are
+        // single-amount records).
+        if (element != "TransferQueryRq") sb.Append("<IncludeLineItems>true</IncludeLineItems>");
         sb.Append($"</{element}>");
         return Wrap(sb.ToString());
     }
