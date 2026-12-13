@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Self-written fictional sample qbXML responses for QB Bridge tests. -->
+<QBXML>
+  <QBOPResponse>
+    <TermsQueryRs>
+      <TermsRet><ListID>T-Net30</ListID><Name>Net 30</Name><StdDueDays>30</StdDueDays></TermsRet>
+      <TermsRet><ListID>T-Net15</ListID><Name>Net 15</Name><StdDueDays>15</StdDueDays></TermsRet>
+    </TermsQueryRs>
+    <ClassQueryRs>
+      <ClassRet><ListID>Cls-General</ListID><Name>General</Name><FullName>General</FullName></ClassRet>
+      <ClassRet><ListID>Cls-Kitchen</ListID><Name>Kitchen</Name><FullName>Jobs:Kitchen</FullName></ClassRet>
+    </ClassQueryRs>
+    <AccountQueryRs>
+      <AccountRet><ListID>Acc-Bank</ListID><Name>Checking</Name><FullName>Checking</FullName><AccountNumber>1000</AccountNumber><AccountType>Bank</AccountType><Balance>5000.00</Balance></AccountRet>
+      <AccountRet><ListID>Acc-Petty</ListID><Name>Petty Cash</Name><FullName>Checking:Petty Cash</FullName><AccountNumber>1010</AccountNumber><AccountType>Bank</AccountType><ParentRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></ParentRef><Balance>100.00</Balance></AccountRet>
+      <AccountRet><ListID>Acc-Savings</ListID><Name>Savings</Name><FullName>Savings</FullName><AccountNumber>1020</AccountNumber><AccountType>Bank</AccountType><Balance>9000.00</Balance></AccountRet>
+      <AccountRet><ListID>Acc-AR</ListID><Name>Accounts Receivable</Name><FullName>Accounts Receivable</FullName><AccountType>AccountsReceivable</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-AP</ListID><Name>Accounts Payable</Name><FullName>Accounts Payable</FullName><AccountType>AccountsPayable</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-UDF</ListID><Name>Undeposited Funds</Name><FullName>Undeposited Funds</FullName><AccountType>OtherCurrentAsset</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-Tax</ListID><Name>Sales Tax Payable</Name><FullName>Sales Tax Payable</FullName><AccountNumber>2110</AccountNumber><AccountType>OtherCurrentLiability</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-Card</ListID><Name>Business Credit Card</Name><FullName>Business Credit Card</FullName><AccountNumber>2010</AccountNumber><AccountType>CreditCard</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-Inventory</ListID><Name>Inventory Asset</Name><FullName>Inventory Asset</FullName><AccountNumber>1300</AccountNumber><AccountType>OtherCurrentAsset</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-Income</ListID><Name>Consulting Income</Name><FullName>Consulting Income</FullName><AccountNumber>4000</AccountNumber><AccountType>Income</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-Occasional</ListID><Name>Other Income</Name><FullName>Other Income</FullName><AccountNumber>4900</AccountNumber><AccountType>OtherIncome</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-COGS</ListID><Name>Cost of Goods Sold</Name><FullName>Cost of Goods Sold</FullName><AccountNumber>5000</AccountNumber><AccountType>CostOfGoodsSold</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-Rent</ListID><Name>Office Rent</Name><FullName>Office Rent</FullName><AccountNumber>6100</AccountNumber><AccountType>Expense</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-Supplies</ListID><Name>Office Supplies</Name><FullName>Office Supplies</FullName><AccountNumber>6200</AccountNumber><AccountType>Expense</AccountType></AccountRet>
+      <AccountRet><ListID>Acc-Courier</ListID><Name>Courier Expense</Name><FullName>Courier Expense</FullName><AccountNumber>6300</AccountNumber><AccountType>Expense</AccountType></AccountRet>
+    </AccountQueryRs>
+    <CustomerQueryRs>
+      <CustomerRet>
+        <ListID>Cust-Acme</ListID><Name>Acme Widgets</Name><FullName>Acme Widgets</FullName>
+        <CompanyName>Acme Widgets Inc.</CompanyName>
+        <Email>ap@acme.example</Email><Phone>555-0100</Phone>
+        <BillAddress><Addr1>1 Widget Way</Addr1><City>Springfield</City><State>IL</State><PostalCode>62701</PostalCode><Country>USA</Country></BillAddress>
+        <TermsRef><ListID>T-Net30</ListID><FullName>Net 30</FullName></TermsRef>
+        <Balance>1250.00</Balance>
+      </CustomerRet>
+      <CustomerRet>
+        <ListID>Cust-Kitchen</ListID><Name>Kitchen Remodel</Name><FullName>Acme Widgets:Kitchen Remodel</FullName>
+        <ParentRef><ListID>Cust-Acme</ListID><FullName>Acme Widgets</FullName></ParentRef>
+      </CustomerRet>
+      <CustomerRet>
+        <ListID>Cust-Cafe</ListID><Name>Café Zoé</Name><FullName>Café Zoé</FullName>
+      </CustomerRet>
+    </CustomerQueryRs>
+    <VendorQueryRs>
+      <VendorRet>
+        <ListID>Vend-Mill</ListID><Name>Millwork Ltd</Name><FullName>Millwork Ltd</FullName>
+        <CompanyName>Millwork Ltd</CompanyName>
+        <Email>billing@millwork.example</Email>
+        <Vendor1099>true</Vendor1099>
+        <TermsRef><ListID>T-Net15</ListID><FullName>Net 15</FullName></TermsRef>
+        <Balance>3150.00</Balance>
+      </VendorRet>
+      <VendorRet>
+        <ListID>Vend-Office</ListID><Name>PaperWorks</Name><FullName>PaperWorks</FullName>
+        <Vendor1099>false</Vendor1099>
+      </VendorRet>
+    </VendorQueryRs>
+    <ItemQueryRs>
+      <ServiceItemRet>
+        <ListID>Item-Svc</ListID><Name>Consulting Hours</Name><FullName>Consulting Hours</FullName>
+        <Desc>Hourly consulting</Desc><SalesPrice>85.00</SalesPrice>
+        <IncomeAccountRef><ListID>Acc-Income</ListID><FullName>Consulting Income</FullName></IncomeAccountRef>
+        <TaxCodeRef><ListID>TaxCode-Tax</ListID><FullName>Tax</FullName></TaxCodeRef>
+      </ServiceItemRet>
+      <InventoryItemRet>
+        <ListID>Item-Inv</ListID><Name>Standard Widget</Name><FullName>Standard Widget</FullName>
+        <SalesPrice>10.00</SalesPrice><PurchaseCost>5.00</PurchaseCost>
+        <IncomeAccountRef><ListID>Acc-Income</ListID><FullName>Consulting Income</FullName></IncomeAccountRef>
+        <ExpenseAccountRef><ListID>Acc-COGS</ListID><FullName>Cost of Goods Sold</FullName></ExpenseAccountRef>
+        <AssetAccountRef><ListID>Acc-Inventory</ListID><FullName>Inventory Asset</FullName></AssetAccountRef>
+      </InventoryItemRet>
+      <NonInventoryItemRet>
+        <ListID>Item-NonInv</ListID><Name>Delivery Service</Name><FullName>Delivery Service</FullName>
+        <SalesPrice>25.00</SalesPrice><PurchaseCost>15.00</PurchaseCost>
+        <IncomeAccountRef><ListID>Acc-Income</ListID><FullName>Consulting Income</FullName></IncomeAccountRef>
+        <ExpenseAccountRef><ListID>Acc-Courier</ListID><FullName>Courier Expense</FullName></ExpenseAccountRef>
+      </NonInventoryItemRet>
+      <DiscountItemRet>
+        <ListID>Item-Disc</ListID><Name>Loyalty Discount</Name><FullName>Loyalty Discount</FullName>
+        <DiscountRate>10.00000</DiscountRate>
+      </DiscountItemRet>
+    </ItemQueryRs>
+  </QBOPResponse>
+</QBXML>

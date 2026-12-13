@@ -1,0 +1,15 @@
+bin/
+obj/
+dist/
+out/
+.vs/
+*.user
+
+# NEVER commit client accounting data
+*.zip
+*_export_*.json
+*_export_*.csv
+*_export_*.iif
+bundle.json
+manifest.json
+raw/

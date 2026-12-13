@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<QBXML>
+  <QBOPResponse>
+    <BillQueryRs>
+      <BillRet>
+        <TxnID>BILL-1</TxnID><TxnDate>2026-02-01</TxnDate><RefNumber>B-77</RefNumber>
+        <VendorRef><ListID>Vend-Mill</ListID><FullName>Millwork Ltd</FullName></VendorRef>
+        <TermsRef><ListID>T-Net15</ListID><FullName>Net 15</FullName></TermsRef>
+        <DueDate>2026-02-16</DueDate><Memo>February supplies</Memo>
+        <TotalAmount>1250.00</TotalAmount>
+        <ExpenseLineRet>
+          <AccountRef><ListID>Acc-Rent</ListID><FullName>Office Rent</FullName></AccountRef>
+          <Amount>1200.00</Amount><Memo>Workshop rent</Memo>
+        </ExpenseLineRet>
+        <ItemLineRet>
+          <ItemRef><ListID>Item-Inv</ListID><FullName>Standard Widget</FullName></ItemRef>
+          <Quantity>10</Quantity><Cost>5.00</Cost><Amount>50.00</Amount>
+        </ItemLineRet>
+      </BillRet>
+    </BillQueryRs>
+    <VendorCreditQueryRs>
+      <VendorCreditRet>
+        <TxnID>VC-1</TxnID><TxnDate>2026-02-05</TxnDate><RefNumber>VC-1</RefNumber>
+        <VendorRef><ListID>Vend-Mill</ListID><FullName>Millwork Ltd</FullName></VendorRef>
+        <TotalAmount>100.00</TotalAmount>
+        <ExpenseLineRet>
+          <AccountRef><ListID>Acc-Supplies</ListID><FullName>Office Supplies</FullName></AccountRef>
+          <Amount>100.00</Amount>
+        </ExpenseLineRet>
+      </VendorCreditRet>
+    </VendorCreditQueryRs>
+    <ItemReceiptQueryRs>
+      <ItemReceiptRet>
+        <TxnID>IR-1</TxnID><TxnDate>2026-02-03</TxnDate><RefNumber>IR-1</RefNumber>
+        <VendorRef><ListID>Vend-Mill</ListID><FullName>Millwork Ltd</FullName></VendorRef>
+        <TotalAmount>200.00</TotalAmount>
+        <ItemLineRet>
+          <ItemRef><ListID>Item-Inv</ListID><FullName>Standard Widget</FullName></ItemRef>
+          <Quantity>40</Quantity><Cost>5.00</Cost><Amount>200.00</Amount>
+        </ItemLineRet>
+      </ItemReceiptRet>
+    </ItemReceiptQueryRs>
+    <PurchaseOrderQueryRs>
+      <PurchaseOrderRet>
+        <TxnID>PO-1</TxnID><TxnDate>2026-02-02</TxnDate><RefNumber>PO-9</RefNumber>
+        <VendorRef><ListID>Vend-Mill</ListID><FullName>Millwork Ltd</FullName></VendorRef>
+        <TotalAmount>800.00</TotalAmount>
+        <ItemLineRet>
+          <ItemRef><ListID>Item-NonInv</ListID><FullName>Delivery Service</FullName></ItemRef>
+          <Quantity>1</Quantity><Cost>800.00</Cost><Amount>800.00</Amount>
+        </ItemLineRet>
+      </PurchaseOrderRet>
+    </PurchaseOrderQueryRs>
+  </QBOPResponse>
+</QBXML>

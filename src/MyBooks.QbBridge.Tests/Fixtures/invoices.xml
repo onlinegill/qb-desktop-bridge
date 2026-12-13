@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<QBXML>
+  <QBOPResponse>
+    <InvoiceQueryRs>
+      <InvoiceRet>
+        <TxnID>INV-1</TxnID><TxnDate>2026-01-05</TxnDate><RefNumber>1001</RefNumber>
+        <CustomerRef><ListID>Cust-Acme</ListID><FullName>Acme Widgets</FullName></CustomerRef>
+        <TermsRef><ListID>T-Net30</ListID><FullName>Net 30</FullName></TermsRef>
+        <DueDate>2026-02-04</DueDate><Memo>January consulting</Memo>
+        <SubTotal>270.00</SubTotal><TaxAmount>21.60</TaxAmount><TotalAmount>291.60</TotalAmount>
+        <InvoiceLineRet>
+          <TxnLineID>1</TxnLineID>
+          <ItemRef><ListID>Item-Svc</ListID><FullName>Consulting Hours</FullName></ItemRef>
+          <Desc>Consulting work</Desc><Quantity>2</Quantity><Rate>85.00</Rate><Amount>170.00</Amount>
+          <ClassRef><ListID>Cls-Kitchen</ListID><FullName>Jobs:Kitchen</FullName></ClassRef>
+        </InvoiceLineRet>
+        <InvoiceLineRet>
+          <ItemRef><ListID>Item-Inv</ListID><FullName>Standard Widget</FullName></ItemRef>
+          <Quantity>10</Quantity><Rate>10.00</Rate><Amount>100.00</Amount>
+        </InvoiceLineRet>
+      </InvoiceRet>
+    </InvoiceQueryRs>
+    <CreditMemoQueryRs>
+      <CreditMemoRet>
+        <TxnID>CM-1</TxnID><TxnDate>2026-01-08</TxnDate><RefNumber>2001</RefNumber>
+        <CustomerRef><ListID>Cust-Acme</ListID><FullName>Acme Widgets</FullName></CustomerRef>
+        <Memo>Goodwill credit</Memo>
+        <TaxAmount>4.00</TaxAmount><TotalAmount>54.00</TotalAmount>
+        <CreditMemoLineRet>
+          <ItemRef><ListID>Item-Svc</ListID><FullName>Consulting Hours</FullName></ItemRef>
+          <Quantity>1</Quantity><Rate>50.00</Rate><Amount>50.00</Amount>
+        </CreditMemoLineRet>
+      </CreditMemoRet>
+    </CreditMemoQueryRs>
+    <SalesReceiptQueryRs>
+      <SalesReceiptRet>
+        <TxnID>SR-1</TxnID><TxnDate>2026-01-06</TxnDate><RefNumber>SR-1</RefNumber>
+        <CustomerRef><ListID>Cust-Acme</ListID><FullName>Acme Widgets</FullName></CustomerRef>
+        <DepositToAccountRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></DepositToAccountRef>
+        <TaxAmount>0.00</TaxAmount><TotalAmount>30.00</TotalAmount>
+        <SalesReceiptLineRet>
+          <ItemRef><ListID>Item-NonInv</ListID><FullName>Delivery Service</FullName></ItemRef>
+          <Quantity>1</Quantity><Rate>25.00</Rate><Amount>30.00</Amount>
+        </SalesReceiptLineRet>
+      </SalesReceiptRet>
+    </SalesReceiptQueryRs>
+    <EstimateQueryRs>
+      <EstimateRet>
+        <TxnID>EST-1</TxnID><TxnDate>2026-01-03</TxnDate><RefNumber>EST-1</RefNumber>
+        <CustomerRef><ListID>Cust-Acme</ListID><FullName>Acme Widgets</FullName></CustomerRef>
+        <TaxAmount>0.00</TaxAmount><TotalAmount>500.00</TotalAmount><Balance>500.00</Balance>
+        <EstimateLineRet>
+          <ItemRef><ListID>Item-Svc</ListID><FullName>Consulting Hours</FullName></ItemRef>
+          <Quantity>5</Quantity><Rate>100.00</Rate><Amount>500.00</Amount>
+        </EstimateLineRet>
+      </EstimateRet>
+    </EstimateQueryRs>
+  </QBOPResponse>
+</QBXML>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>MyBooks.QbBridge.Core</RootNamespace>
+    <AssemblyName>MyBooks.QbBridge.Core</AssemblyName>
+    <!-- Pure, platform-free mapping core: qbXML in, ImportBundle out.
+         No Windows/COM references here so it builds and tests anywhere. -->
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Allows building the Windows target on the Linux test server (ref pack
+         is restored from NuGet); harmless when building on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>MyBooks.QbBridge</RootNamespace>
+    <AssemblyName>MyBooks.QbBridge</AssemblyName>
+    <Version>1.0.0</Version>
+    <!-- COM is late-bound (dynamic) against QBXMLRP2.RequestProcessor, so
+         building does not need the QuickBooks SDK type library installed. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MyBooks.QbBridge.Core\MyBooks.QbBridge.Core.csproj" />
+  </ItemGroup>
+
+</Project>

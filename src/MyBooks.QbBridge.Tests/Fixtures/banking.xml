@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<QBXML>
+  <QBOPResponse>
+    <CheckQueryRs>
+      <CheckRet>
+        <TxnID>CHK-1</TxnID><TxnDate>2026-03-01</TxnDate><RefNumber>1042</RefNumber>
+        <AccountRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></AccountRef>
+        <PayeeRef><ListID>Vend-Mill</ListID><FullName>Millwork Ltd</FullName></PayeeRef>
+        <Amount>250.00</Amount><Memo>Paper stock</Memo>
+        <ExpenseLineRet>
+          <AccountRef><ListID>Acc-Supplies</ListID><FullName>Office Supplies</FullName></AccountRef>
+          <Amount>250.00</Amount><Memo>Paper stock</Memo>
+        </ExpenseLineRet>
+      </CheckRet>
+    </CheckQueryRs>
+    <CreditCardChargeQueryRs>
+      <CreditCardChargeRet>
+        <TxnID>CCC-1</TxnID><TxnDate>2026-03-02</TxnDate><RefNumber>CCC-1</RefNumber>
+        <AccountRef><ListID>Acc-Card</ListID><FullName>Business Credit Card</FullName></AccountRef>
+        <PayeeRef><ListID>Vend-Office</ListID><FullName>PaperWorks</FullName></PayeeRef>
+        <Amount>75.25</Amount>
+        <ExpenseLineRet>
+          <AccountRef><ListID>Acc-Courier</ListID><FullName>Courier Expense</FullName></AccountRef>
+          <Amount>75.25</Amount>
+        </ExpenseLineRet>
+      </CreditCardChargeRet>
+    </CreditCardChargeQueryRs>
+    <CreditCardCreditQueryRs>
+      <CreditCardCreditRet>
+        <TxnID>CCR-1</TxnID><TxnDate>2026-03-05</TxnDate><RefNumber>CCR-1</RefNumber>
+        <AccountRef><ListID>Acc-Card</ListID><FullName>Business Credit Card</FullName></AccountRef>
+        <PayeeRef><ListID>Vend-Office</ListID><FullName>PaperWorks</FullName></PayeeRef>
+        <Amount>25.00</Amount>
+        <ExpenseLineRet>
+          <AccountRef><ListID>Acc-Courier</ListID><FullName>Courier Expense</FullName></AccountRef>
+          <Amount>25.00</Amount>
+        </ExpenseLineRet>
+      </CreditCardCreditRet>
+    </CreditCardCreditQueryRs>
+    <DepositQueryRs>
+      <DepositRet>
+        <TxnID>DEP-1</TxnID><TxnDate>2026-01-21</TxnDate><RefNumber>DEP-1</RefNumber>
+        <DepositToAccountRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></DepositToAccountRef>
+        <TotalAmount>600.00</TotalAmount>
+        <DepositLineRet>
+          <AccountRef><ListID>Acc-Occasional</ListID><FullName>Other Income</FullName></AccountRef>
+          <Amount>400.00</Amount><Memo>Rebate</Memo>
+        </DepositLineRet>
+        <DepositLineRet>
+          <PaymentTxnLineRet>
+            <TxnID>RP-1</TxnID><RefNumber>PAY-9</RefNumber><Amount>200.00</Amount>
+          </PaymentTxnLineRet>
+        </DepositLineRet>
+      </DepositRet>
+    </DepositQueryRs>
+    <TransferQueryRs>
+      <TransferRet>
+        <TxnID>TR-1</TxnID><TxnDate>2026-03-10</TxnDate><RefNumber>TR-1</RefNumber>
+        <FromAccountRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></FromAccountRef>
+        <ToAccountRef><ListID>Acc-Savings</ListID><FullName>Savings</FullName></ToAccountRef>
+        <Amount>500.00</Amount><Memo>Move to savings</Memo>
+      </TransferRet>
+    </TransferQueryRs>
+  </QBOPResponse>
+</QBXML>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<QBXML>
+  <QBOPResponse>
+    <JournalEntryQueryRs>
+      <JournalEntryRet>
+        <TxnID>JE-1</TxnID><TxnDate>2026-01-31</TxnDate><RefNumber>JE-1</RefNumber>
+        <Memo>Month-end accrual</Memo>
+        <JournalLineRet>
+          <JournalDebitLineRet>
+            <AccountRef><ListID>Acc-AR</ListID><FullName>Accounts Receivable</FullName></AccountRef>
+            <Amount>1000.00</Amount><Memo>Accrued fees</Memo>
+            <EntityRef><ListID>Cust-Acme</ListID><FullName>Acme Widgets</FullName></EntityRef>
+          </JournalDebitLineRet>
+          <JournalCreditLineRet>
+            <AccountRef><ListID>Acc-Income</ListID><FullName>Consulting Income</FullName></AccountRef>
+            <Amount>1000.00</Amount>
+            <ClassRef><ListID>Cls-Kitchen</ListID><FullName>Jobs:Kitchen</FullName></ClassRef>
+          </JournalCreditLineRet>
+        </JournalLineRet>
+      </JournalEntryRet>
+      <JournalEntryRet>
+        <TxnID>JE-2</TxnID><TxnDate>2026-02-28</TxnDate><RefNumber>JE-2</RefNumber>
+        <JournalLineRet>
+          <JournalDebitLineRet>
+            <AccountRef><ListID>Acc-Supplies</ListID><FullName>Office Supplies</FullName></AccountRef>
+            <Amount>10.00</Amount>
+          </JournalDebitLineRet>
+          <JournalCreditLineRet>
+            <AccountRef><ListID>Acc-Income</ListID><FullName>Consulting Income</FullName></AccountRef>
+            <Amount>9.00</Amount>
+          </JournalCreditLineRet>
+        </JournalLineRet>
+      </JournalEntryRet>
+    </JournalEntryQueryRs>
+  </QBOPResponse>
+</QBXML>

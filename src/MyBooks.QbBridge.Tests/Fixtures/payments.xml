@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<QBXML>
+  <QBOPResponse>
+    <ReceivePaymentQueryRs>
+      <ReceivePaymentRet>
+        <TxnID>RP-1</TxnID><TxnDate>2026-01-20</TxnDate>
+        <CustomerRef><ListID>Cust-Acme</ListID><FullName>Acme Widgets</FullName></CustomerRef>
+        <DepositToAccountRef><ListID>Acc-UDF</ListID><FullName>Undeposited Funds</FullName></DepositToAccountRef>
+        <TotalAmount>291.60</TotalAmount>
+        <AppliedToTxnRet>
+          <TxnID>INV-1</TxnID><TxnType>Invoice</TxnType><RefNumber>1001</RefNumber><Amount>200.00</Amount>
+        </AppliedToTxnRet>
+      </ReceivePaymentRet>
+    </ReceivePaymentQueryRs>
+    <BillPaymentQueryRs>
+      <BillPaymentRet>
+        <TxnID>BP-1</TxnID><TxnDate>2026-02-10</TxnDate><RefNumber>BP-1</RefNumber>
+        <VendorRef><ListID>Vend-Mill</ListID><FullName>Millwork Ltd</FullName></VendorRef>
+        <BankAccountRef><ListID>Acc-Bank</ListID><FullName>Checking</FullName></BankAccountRef>
+        <TotalAmount>3150.00</TotalAmount>
+        <AppliedToTxnRet>
+          <TxnID>BILL-1</TxnID><TxnType>Bill</TxnType><RefNumber>B-77</RefNumber><Amount>3150.00</Amount>
+        </AppliedToTxnRet>
+      </BillPaymentRet>
+    </BillPaymentQueryRs>
+  </QBOPResponse>
+</QBXML>

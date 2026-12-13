@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<QBXML>
+  <QBOPResponse>
+    <TrialBalanceQueryRs>
+      <ReportRet>
+        <ReportTitle>Trial Balance</ReportTitle>
+        <ReportPeriodFrom>2026-01-01</ReportPeriodFrom><ReportPeriodTo>2026-12-31</ReportPeriodTo>
+        <ReportDate>2026-12-31</ReportDate>
+        <Columns>
+          <ColDesc><ColTitle>Account</ColTitle></ColDesc>
+          <ColDesc><ColTitle>Debit</ColTitle></ColDesc>
+          <ColDesc><ColTitle>Credit</ColTitle></ColDesc>
+        </Columns>
+        <Rows>
+          <Row><Type>Data</Type><ColData><Data>1000 Checking</Data></ColData><ColData><Data>5000.00</Data></ColData><ColData><Data></Data></ColData></Row>
+          <Row><Type>Data</Type><ColData><Data>4000 Consulting Income</Data></ColData><ColData><Data></Data></ColData><ColData><Data>5000.00</Data></ColData></Row>
+          <Row><Type>Data</Type><ColData><Data>1010 Petty Cash</Data></ColData><ColData><Data>0.00</Data></ColData><ColData><Data>0.00</Data></ColData></Row>
+          <Row><Type>Summary</Type><ColData><Data>Total</Data></ColData><ColData><Data>5000.00</Data></ColData><ColData><Data>5000.00</Data></ColData></Row>
+        </Rows>
+      </ReportRet>
+    </TrialBalanceQueryRs>
+    <AROpenBalanceQueryRs>
+      <ReportRet>
+        <ReportTitle>Accounts Receivable Aging Summary</ReportTitle>
+        <ReportDate>2026-12-31</ReportDate>
+        <Columns>
+          <ColDesc><ColTitle>Customer</ColTitle></ColDesc>
+          <ColDesc><ColTitle>Current</ColTitle></ColDesc>
+          <ColDesc><ColTitle>Total</ColTitle></ColDesc>
+        </Columns>
+        <Rows>
+          <Row><Type>Data</Type><ColData><Data>Acme Widgets</Data></ColData><ColData><Data>250.00</Data></ColData><ColData><Data>1250.00</Data></ColData></Row>
+          <Row><Type>Data</Type><ColData><Data>Café Zoé</Data></ColData><ColData><Data>75.00</Data></ColData><ColData><Data>75.00</Data></ColData></Row>
+          <Row><Type>Summary</Type><ColData><Data>Total</Data></ColData><ColData><Data></Data></ColData><ColData><Data>1325.00</Data></ColData></Row>
+        </Rows>
+      </ReportRet>
+    </AROpenBalanceQueryRs>
+    <APOpenBalanceQueryRs>
+      <ReportRet>
+        <ReportTitle>Accounts Payable Aging Summary</ReportTitle>
+        <ReportDate>2026-12-31</ReportDate>
+        <Columns>
+          <ColDesc><ColTitle>Vendor</ColTitle></ColDesc>
+          <ColDesc><ColTitle>Total</ColTitle></ColDesc>
+        </Columns>
+        <Rows>
+          <Row><Type>Data</Type><ColData><Data>Millwork Ltd</Data></ColData><ColData><Data>3150.00</Data></ColData></Row>
+        </Rows>
+      </ReportRet>
+    </APOpenBalanceQueryRs>
+  </QBOPResponse>
+</QBXML>
