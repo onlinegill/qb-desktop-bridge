@@ -81,8 +81,11 @@ public static class Exporter
                      })
             {
                 var el = element;
+                // ActiveStatus All: historical transactions reference items
+                // since made inactive (e.g. one-off asset purchases); without
+                // it those lines stub out and lose their account coding.
                 RunPaged(session, slug,
-                    iteratorId => QbXmlRequests.ListQuery(el, settings.PageSize, iteratorId),
+                    iteratorId => QbXmlRequests.ListQuery(el, settings.PageSize, iteratorId, activeAll: true),
                     Save, errors, log);
             }
             SafeSingle(session, "terms",

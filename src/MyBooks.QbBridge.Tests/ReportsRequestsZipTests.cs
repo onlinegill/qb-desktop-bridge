@@ -113,6 +113,15 @@ public sealed class RequestsTests
     }
 
     [Fact]
+    public void ListQuery_ActiveAllComesAfterMaxReturned()
+    {
+        var xml = QbXmlRequests.ListQuery("ItemInventoryQueryRq", 250, null, activeAll: true);
+        Assert.Contains("<ActiveStatus>All</ActiveStatus>", xml);
+        Assert.True(xml.IndexOf("<MaxReturned>", StringComparison.Ordinal)
+            < xml.IndexOf("<ActiveStatus>", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void TransactionQuery_TransferOmitsIncludeLineItems()
     {
         // QB24 rejects IncludeLineItems on TransferQueryRq (parse error);
