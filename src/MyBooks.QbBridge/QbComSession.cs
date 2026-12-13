@@ -123,7 +123,9 @@ public sealed class QbComSession : IDisposable
 
         var attempts = new List<string>();
         if (!string.IsNullOrWhiteSpace(_qbXmlVersion)) attempts.Add(_qbXmlVersion);
-        foreach (var fallback in new[] { "", "13.0", "12.0", "8.0" })
+        // No "" attempt: an empty qbxml version is rejected outright
+        // (0x80040423 on QB 24) and only wastes a round trip.
+        foreach (var fallback in new[] { "13.0", "12.0", "8.0" })
         {
             if (!attempts.Contains(fallback)) attempts.Add(fallback);
         }

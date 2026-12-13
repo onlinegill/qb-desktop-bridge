@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<QBXML>
+  <QBXMLMsgsRs>
+    <GeneralSummaryReportQueryRs requestID="1" statusCode="0" statusSeverity="Info" statusMessage="Status OK">
+      <ReportRet>
+        <ReportTitle>Trial Balance</ReportTitle>
+        <ReportSubtitle>As of December 31, 2026</ReportSubtitle>
+        <ReportBasis>Accrual</ReportBasis>
+        <NumRows>4</NumRows>
+        <NumColumns>3</NumColumns>
+        <NumColTitleRows>1</NumColTitleRows>
+        <ColDesc colID="1" dataType="STRTYPE"><ColTitle titleRow="1" value="Account" /><ColType>Label</ColType></ColDesc>
+        <ColDesc colID="2" dataType="AMTTYPE"><ColTitle titleRow="1" value="Debit" /><ColType>Amount</ColType></ColDesc>
+        <ColDesc colID="3" dataType="AMTTYPE"><ColTitle titleRow="1" value="Credit" /><ColType>Amount</ColType></ColDesc>
+        <ReportData>
+          <TextRow rowNumber="1" value="Accounts and Balances" />
+          <DataRow rowNumber="2"><ColData colID="1" value="1000 Checking" /><ColData colID="2" value="5000.00" /><ColData colID="3" value="" /></DataRow>
+          <DataRow rowNumber="3"><ColData colID="1" value="4000 Consulting Income" /><ColData colID="2" value="" /><ColData colID="3" value="5000.00" /></DataRow>
+          <TotalRow rowNumber="4"><ColData colID="1" value="TOTAL" /><ColData colID="2" value="5000.00" /><ColData colID="3" value="5000.00" /></TotalRow>
+        </ReportData>
+      </ReportRet>
+    </GeneralSummaryReportQueryRs>
+    <AgingReportQueryRs requestID="2" statusCode="0" statusSeverity="Info" statusMessage="Status OK">
+      <ReportRet>
+        <ReportTitle>Accounts Receivable Aging Summary</ReportTitle>
+        <ReportSubtitle>As of December 31, 2026</ReportSubtitle>
+        <ReportBasis>Accrual</ReportBasis>
+        <NumRows>5</NumRows>
+        <NumColumns>8</NumColumns>
+        <NumColTitleRows>1</NumColTitleRows>
+        <ColDesc colID="1" dataType="STRTYPE"><ColTitle titleRow="1" /><ColType>Blank</ColType></ColDesc>
+        <ColDesc colID="2" dataType="STRTYPE"><ColTitle titleRow="1" value="Customer" /><ColType>Label</ColType></ColDesc>
+        <ColDesc colID="3" dataType="AMTTYPE"><ColTitle titleRow="1" value="Current" /><ColType>Aging</ColType></ColDesc>
+        <ColDesc colID="4" dataType="AMTTYPE"><ColTitle titleRow="1" value="1-30" /><ColType>Aging</ColType></ColDesc>
+        <ColDesc colID="5" dataType="AMTTYPE"><ColTitle titleRow="1" value="31-60" /><ColType>Aging</ColType></ColDesc>
+        <ColDesc colID="6" dataType="AMTTYPE"><ColTitle titleRow="1" value="61-90" /><ColType>Aging</ColType></ColDesc>
+        <ColDesc colID="7" dataType="AMTTYPE"><ColTitle titleRow="1" value="&gt; 90" /><ColType>Aging</ColType></ColDesc>
+        <ColDesc colID="8" dataType="AMTTYPE"><ColTitle titleRow="1" value="Total" /><ColType>OpenBalance</ColType></ColDesc>
+        <ReportData>
+          <DataRow rowNumber="1"><ColData colID="2" value="Acme Widgets" /><ColData colID="3" value="250.00" /><ColData colID="4" value="1000.00" /><ColData colID="8" value="1250.00" /></DataRow>
+          <DataRow rowNumber="2"><ColData colID="2" value="Café Zoé" /><ColData colID="3" value="75.00" /><ColData colID="8" value="75.00" /></DataRow>
+          <TextRow rowNumber="3" value="Current" />
+          <TextRow rowNumber="4" value="&gt; 90" />
+          <TotalRow rowNumber="5"><ColData colID="1" value="TOTAL" /><ColData colID="8" value="1325.00" /></TotalRow>
+        </ReportData>
+      </ReportRet>
+    </AgingReportQueryRs>
+    <AgingReportQueryRs requestID="3" statusCode="0" statusSeverity="Info" statusMessage="Status OK">
+      <ReportRet>
+        <ReportTitle>Accounts Payable Aging Summary</ReportTitle>
+        <ReportSubtitle>As of December 31, 2026</ReportSubtitle>
+        <ReportBasis>Accrual</ReportBasis>
+        <NumRows>2</NumRows>
+        <NumColumns>3</NumColumns>
+        <NumColTitleRows>1</NumColTitleRows>
+        <ColDesc colID="1" dataType="STRTYPE"><ColTitle titleRow="1" /><ColType>Blank</ColType></ColDesc>
+        <ColDesc colID="2" dataType="STRTYPE"><ColTitle titleRow="1" value="Vendor" /><ColType>Label</ColType></ColDesc>
+        <ColDesc colID="3" dataType="AMTTYPE"><ColTitle titleRow="1" value="Total" /><ColType>OpenBalance</ColType></ColDesc>
+        <ReportData>
+          <DataRow rowNumber="1"><ColData colID="2" value="Millwork Ltd" /><ColData colID="3" value="3150.00" /></DataRow>
+          <TotalRow rowNumber="2"><ColData colID="1" value="TOTAL" /><ColData colID="3" value="3150.00" /></TotalRow>
+        </ReportData>
+      </ReportRet>
+    </AgingReportQueryRs>
+  </QBXMLMsgsRs>
+</QBXML>

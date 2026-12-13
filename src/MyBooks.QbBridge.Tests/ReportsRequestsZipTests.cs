@@ -33,6 +33,27 @@ public sealed class ReportsMapperTests
     }
 
     [Fact]
+    public void RealShapeReports_BecomeCheckFigures()
+    {
+        // Real QB24 ReportRet shape: ColDesc columns + ReportData rows with
+        // values in ColData attributes (reports-real.xml fixture).
+        var bundle = TestSupport.Map("lists.xml", "reports-real.xml");
+
+        var tb = Assert.Single(bundle.CheckFigures, cf => cf.Kind == "trial_balance");
+        Assert.Equal("2026-12-31", tb.AsOf);
+        Assert.Equal(2, tb.Rows.Count);
+        Assert.Contains(tb.Rows, r => r.Ref == "account-checking" && r.Amount == "5000.00");
+        Assert.Contains(tb.Rows, r => r.Ref == "account-consulting-income" && r.Amount == "-5000.00");
+
+        var ar = Assert.Single(bundle.CheckFigures, cf => cf.Kind == "ar_aging");
+        Assert.Contains(ar.Rows, r => r.Ref == "customer-acme-widgets" && r.Amount == "1250.00");
+        Assert.Contains(ar.Rows, r => r.Ref == "customer-cafe-zoe" && r.Amount == "75.00");
+
+        var ap = Assert.Single(bundle.CheckFigures, cf => cf.Kind == "ap_aging");
+        Assert.Contains(ap.Rows, r => r.Ref == "vendor-millwork-ltd" && r.Amount == "3150.00");
+    }
+
+    [Fact]
     public void Aging_WithoutLists_CreatesStubContacts()
     {
         var bundle = TestSupport.Map("reports.xml");
@@ -48,9 +69,9 @@ public sealed class RequestsTests
     public void ListQuery_FirstPageUsesIteratorStart()
     {
         var xml = QbXmlRequests.ListQuery("AccountQueryRq", 250);
-        Assert.Contains("<AccountQueryRq>", xml);
+        Assert.Contains("<AccountQueryRq iterator=\"Start\">", xml);
         Assert.Contains("<MaxReturned>250</MaxReturned>", xml);
-        Assert.Contains("<Iterator>Start</Iterator>", xml);
+        Assert.DoesNotContain("<Iterator>", xml);
     }
 
     [Fact]
@@ -64,33 +85,53 @@ public sealed class RequestsTests
         Assert.Contains("<AccountQueryRq/>", xml);
         Assert.Contains("</QBXMLMsgsRq></QBXML>", xml);
         Assert.DoesNotContain("QBOPRq", xml);
+        // No newline between the two declarations (QB 24 parse-errors on it).
+        Assert.DoesNotContain("?>\n<?qbxml", xml);
     }
 
     [Fact]
     public void ListQuery_ContinuePageCarriesIteratorId()
     {
         var xml = QbXmlRequests.ListQuery("AccountQueryRq", 250, "{ABC-123}");
-        Assert.Contains("<Iterator>Continue</Iterator>", xml);
-        Assert.Contains("<IteratorID>{ABC-123}</IteratorID>", xml);
-        Assert.DoesNotContain("<Iterator>Start</Iterator>", xml);
+        Assert.Contains("iterator=\"Continue\"", xml);
+        Assert.Contains("iteratorID=\"{ABC-123}\"", xml);
+        Assert.DoesNotContain("iterator=\"Start\"", xml);
     }
 
     [Fact]
     public void TransactionQuery_IncludesLinesAndDateRange()
     {
         var xml = QbXmlRequests.TransactionQuery("InvoiceQueryRq", "2026-01-01", "2026-12-31", 100);
+        Assert.Contains("iterator=\"Start\"", xml);
         Assert.Contains("<FromTxnDate>2026-01-01</FromTxnDate>", xml);
         Assert.Contains("<ToTxnDate>2026-12-31</ToTxnDate>", xml);
         Assert.Contains("<IncludeLineItems>true</IncludeLineItems>", xml);
+        // QB 24 element order is strict: MaxReturned first, then the date
+        // filter, then IncludeLineItems.
+        Assert.True(xml.IndexOf("<MaxReturned>", StringComparison.Ordinal) < xml.IndexOf("<TxnDateRangeFilter>", StringComparison.Ordinal));
+        Assert.True(xml.IndexOf("<TxnDateRangeFilter>", StringComparison.Ordinal) < xml.IndexOf("<IncludeLineItems>", StringComparison.Ordinal));
     }
 
     [Fact]
-    public void ReportQuery_CarriesReportIdAndPeriod()
+    public void TrialBalanceQuery_UsesGeneralSummaryShape()
     {
-        var xml = QbXmlRequests.ReportQuery("TrialBalance", "2026-01-01", "2026-12-31");
-        Assert.Contains("<ReportQueryRq>", xml);
-        Assert.Contains("<ReportID>TrialBalance</ReportID>", xml);
-        Assert.Contains("<ReportPeriodTo>2026-12-31</ReportPeriodTo>", xml);
+        // No ReportQueryRq exists in qbXML: Trial Balance is a General
+        // Summary report type, period via ReportPeriod/From|ToReportDate.
+        var xml = QbXmlRequests.TrialBalanceQuery("2026-01-01", "2026-12-31");
+        Assert.Contains("<GeneralSummaryReportQueryRq>", xml);
+        Assert.Contains("<GeneralSummaryReportType>TrialBalance</GeneralSummaryReportType>", xml);
+        Assert.Contains("<ReportPeriod><FromReportDate>2026-01-01</FromReportDate><ToReportDate>2026-12-31</ToReportDate></ReportPeriod>", xml);
+        Assert.DoesNotContain("<ReportQueryRq>", xml);
+    }
+
+    [Fact]
+    public void AgingQuery_UsesAgingReportShape()
+    {
+        var xml = QbXmlRequests.AgingQuery("ARAgingSummary", "2026-12-31");
+        Assert.Contains("<AgingReportQueryRq>", xml);
+        Assert.Contains("<AgingReportType>ARAgingSummary</AgingReportType>", xml);
+        Assert.Contains("<ReportPeriod><ToReportDate>2026-12-31</ToReportDate></ReportPeriod>", xml);
+        Assert.Throws<ArgumentException>(() => QbXmlRequests.AgingQuery("TrialBalance"));
     }
 
     [Fact]

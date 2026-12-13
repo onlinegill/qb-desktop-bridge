@@ -7,7 +7,7 @@ namespace MyBooks.QbBridge.Core;
 /// iterator-paging reader. Requests use the qbXML iterator protocol:
 /// first page `Start`, following pages `Continue` + `IteratorID`, until
 /// the response's `iteratorRemainingCount` reaches 0. Nothing here can
-/// mutate a company file — only `*QueryRq` / `ReportQueryRq` builders exist.
+/// mutate a company file — only query/report builders exist.
 /// </summary>
 public static class QbXmlRequests
 {
@@ -19,7 +19,7 @@ public static class QbXmlRequests
     /// version declaration, which QuickBooks rejects.)
     /// </summary>
     public static string Wrap(string inner, string version = "13.0") =>
-        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>" +
         $"<?qbxml version=\"{version}\"?>" +
         "<QBXML><QBXMLMsgsRq onError=\"stopOnError\">" + inner + "</QBXMLMsgsRq></QBXML>";
 
@@ -42,30 +42,44 @@ public static class QbXmlRequests
         return name;
     }
 
-    private static string IteratorFragment(string? iteratorId, int pageSize)
-    {
-        var sb = new System.Text.StringBuilder();
-        if (pageSize > 0)
-        {
-            sb.Append($"<MaxReturned>{pageSize}</MaxReturned>");
-        }
-        if (iteratorId is null)
-        {
-            sb.Append("<Iterator>Start</Iterator>");
-        }
-        else
-        {
-            sb.Append("<Iterator>Continue</Iterator>");
-            sb.Append($"<IteratorID>{Esc(iteratorId)}</IteratorID>");
-        }
-        return sb.ToString();
-    }
+    /// <summary>
+    /// Iterator paging on QuickBooks 24 is expressed as ATTRIBUTES on the
+    /// query element (`iterator="Start"`, then `iterator="Continue"` with
+    /// `iteratorID` echoing the response cursor) — the older
+    /// `&lt;Iterator&gt;` child-element form is a hard parse error
+    /// (0x80040400). Element order inside the query is strict too:
+    /// MaxReturned first, then filters, then IncludeLineItems.
+    /// </summary>
+    private static string IteratorAttrs(string? iteratorId) =>
+        iteratorId is null
+            ? " iterator=\"Start\""
+            : $" iterator=\"Continue\" iteratorID=\"{Esc(iteratorId)}\"";
 
-    /// <summary>Build a list query (AccountQueryRq, CustomerQueryRq, …) for one page.</summary>
-    public static string ListQuery(string requestElement, int pageSize = 250, string? iteratorId = null)
+    /// <summary>
+    /// Build one iterator page of a list query (CustomerQueryRq, …).
+    /// `activeAll` adds ActiveStatus All AFTER MaxReturned (the order QB 24
+    /// requires) so inactive records referenced by history are included.
+    /// </summary>
+    public static string ListQuery(string requestElement, int pageSize = 250, string? iteratorId = null, bool activeAll = false)
     {
         var element = SafeElementName(requestElement);
-        return Wrap($"<{element}>{IteratorFragment(iteratorId, pageSize)}</{element}>");
+        var sb = new System.Text.StringBuilder();
+        sb.Append($"<{element}{IteratorAttrs(iteratorId)}>");
+        if (pageSize > 0) sb.Append($"<MaxReturned>{pageSize}</MaxReturned>");
+        if (activeAll) sb.Append("<ActiveStatus>All</ActiveStatus>");
+        sb.Append($"</{element}>");
+        return Wrap(sb.ToString());
+    }
+
+    /// <summary>
+    /// Build an unpaged list query. Some list types (Account, Terms, Class
+    /// on QB 24) reject the iterator in both element and attribute form;
+    /// these are small enough to return in one response.
+    /// </summary>
+    public static string UnpagedQuery(string requestElement, string requestId)
+    {
+        var element = SafeElementName(requestElement);
+        return Wrap($"<{element} requestID=\"{Esc(requestId)}\"><ActiveStatus>All</ActiveStatus></{element}>");
     }
 
     /// <summary>
@@ -81,7 +95,8 @@ public static class QbXmlRequests
     {
         var element = SafeElementName(requestElement);
         var sb = new System.Text.StringBuilder();
-        sb.Append($"<{element}>");
+        sb.Append($"<{element}{IteratorAttrs(iteratorId)}>");
+        if (pageSize > 0) sb.Append($"<MaxReturned>{pageSize}</MaxReturned>");
         if (fromDate is not null || toDate is not null)
         {
             sb.Append("<TxnDateRangeFilter>");
@@ -90,24 +105,50 @@ public static class QbXmlRequests
             sb.Append("</TxnDateRangeFilter>");
         }
         sb.Append("<IncludeLineItems>true</IncludeLineItems>");
-        sb.Append(IteratorFragment(iteratorId, pageSize));
         sb.Append($"</{element}>");
         return Wrap(sb.ToString());
     }
 
-    /// <summary>Build a report query (reports are not paged).</summary>
-    public static string ReportQuery(string reportId, string? fromDate = null, string? toDate = null)
+    /// <summary>
+    /// Optional report period in the shape QB 24 expects (the bare
+    /// ReportPeriodFrom/ReportPeriodTo elements an earlier build sent are
+    /// a parse error). Omitted entirely when no bounds are set, which
+    /// yields the report's default (as-of-today) period.
+    /// </summary>
+    private static string ReportPeriod(string? fromDate, string? toDate)
     {
+        if (fromDate is null && toDate is null) return "";
         var sb = new System.Text.StringBuilder();
-        sb.Append($"<ReportQueryRq><ReportID>{Esc(reportId)}</ReportID>");
-        if (fromDate is not null) sb.Append($"<ReportPeriodFrom>{Esc(fromDate)}</ReportPeriodFrom>");
-        if (toDate is not null) sb.Append($"<ReportPeriodTo>{Esc(toDate)}</ReportPeriodTo>");
-        sb.Append("</ReportQueryRq>");
-        return Wrap(sb.ToString());
+        sb.Append("<ReportPeriod>");
+        if (fromDate is not null) sb.Append($"<FromReportDate>{Esc(fromDate)}</FromReportDate>");
+        if (toDate is not null) sb.Append($"<ToReportDate>{Esc(toDate)}</ToReportDate>");
+        sb.Append("</ReportPeriod>");
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// Trial-balance check figure. There is no ReportQueryRq in qbXML —
+    /// the Trial Balance is a General Summary report type.
+    /// </summary>
+    public static string TrialBalanceQuery(string? fromDate = null, string? toDate = null) =>
+        Wrap($"<GeneralSummaryReportQueryRq><GeneralSummaryReportType>TrialBalance</GeneralSummaryReportType>{ReportPeriod(fromDate, toDate)}</GeneralSummaryReportQueryRq>");
+
+    /// <summary>
+    /// A/R or A/P aging summary check figure (`ARAgingSummary` /
+    /// `APAgingSummary` are the only values this bridge requests). The
+    /// aging is as-of the period end, so only ToReportDate is sent.
+    /// </summary>
+    public static string AgingQuery(string agingType, string? toDate = null)
+    {
+        if (agingType is not ("ARAgingSummary" or "APAgingSummary"))
+        {
+            throw new ArgumentException($"Unsupported aging report type \"{agingType}\".", nameof(agingType));
+        }
+        return Wrap($"<AgingReportQueryRq><AgingReportType>{agingType}</AgingReportType>{ReportPeriod(null, toDate)}</AgingReportQueryRq>");
     }
 
     /// <summary>Build the company query used to prove the connection and name the export.</summary>
-    public static string CompanyQuery() => Wrap("<CompanyQueryRq/>");
+    public static string CompanyQuery() => Wrap("<CompanyQueryRq requestID=\"1\"></CompanyQueryRq>");
 
     /// <summary>
     /// Read iterator state (remaining count + iterator id) from any

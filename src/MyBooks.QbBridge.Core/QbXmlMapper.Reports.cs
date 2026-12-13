@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Numerics;
 using System.Xml.Linq;
 
@@ -43,6 +44,15 @@ public static partial class QbXmlMapper
 
         private ReportTable? ReadReportTable(XElement reportRet)
         {
+            // Real QuickBooks ReportRet shape (GeneralSummary/Aging report
+            // queries): ColDesc columns + ReportData rows with ColData
+            // values in ATTRIBUTES. Handled alongside the legacy
+            // Rows/Row/Data shape the fixtures use.
+            if (QbXml.Child(reportRet, "ReportData") is not null)
+            {
+                return ReadReportTableReal(reportRet);
+            }
+
             var title = QbXml.Text(reportRet, "ReportTitle") ?? "";
             var columns = new List<string>();
             var colsEl = QbXml.Child(reportRet, "Columns");
@@ -80,6 +90,78 @@ public static partial class QbXmlMapper
             }
 
             return new ReportTable { Title = title, AsOf = asOf, Columns = columns, Rows = rows };
+        }
+
+        /// <summary>Parse a real QB24 ReportRet (ColDesc + ReportData/DataRow/ColData@value).</summary>
+        private ReportTable? ReadReportTableReal(XElement reportRet)
+        {
+            var dataEl = QbXml.Child(reportRet, "ReportData");
+            if (dataEl is null) return null;
+
+            var colDescs = QbXml.Children(reportRet, "ColDesc")
+                .OrderBy(c => int.TryParse(QbXml.Attr(c, "colID"), out var n) ? n : int.MaxValue)
+                .ToList();
+            if (colDescs.Count == 0) return null;
+
+            var columns = new List<string>();
+            var colIndexById = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var cd in colDescs)
+            {
+                // Prefer the last non-empty ColTitle (the main title row).
+                var colTitle = "";
+                foreach (var t in QbXml.Children(cd, "ColTitle"))
+                {
+                    var v = QbXml.Attr(t, "value");
+                    if (!string.IsNullOrWhiteSpace(v)) colTitle = v!;
+                }
+                var colId = QbXml.Attr(cd, "colID") ?? (columns.Count + 1).ToString(CultureInfo.InvariantCulture);
+                colIndexById[colId] = columns.Count;
+                columns.Add(colTitle);
+            }
+
+            var rows = new List<(string, List<string>)>();
+            foreach (var rowEl in dataEl.Elements())
+            {
+                var local = rowEl.Name.LocalName;
+                if (local == "DataRow")
+                {
+                    var cells = new List<string>(new string[columns.Count]);
+                    foreach (var cd in QbXml.Children(rowEl, "ColData"))
+                    {
+                        var cid = QbXml.Attr(cd, "colID");
+                        if (cid is not null && colIndexById.TryGetValue(cid, out var idx))
+                        {
+                            cells[idx] = QbXml.Attr(cd, "value") ?? "";
+                        }
+                    }
+                    rows.Add(("Data", cells));
+                }
+                else if (local is "TextRow" or "SubTotalRow" or "TotalRow")
+                {
+                    // Section headers and totals never feed check figures.
+                    rows.Add(("Text", new List<string> { QbXml.Attr(rowEl, "value") ?? "" }));
+                }
+            }
+            if (rows.Count == 0) return null;
+
+            var title = QbXml.Text(reportRet, "ReportTitle") ?? "";
+            var asOf = ParseReportAsOf(QbXml.Text(reportRet, "ReportSubtitle")) ?? QbDates.ParseQbDate(QbXml.Text(reportRet, "ReportSubtitle")) ?? _opts.FallbackAsOf ?? "";
+            if (asOf.Length == 0)
+            {
+                _b.Warn("warning", $"No as-of date found in report \"{title}\"; the check figure date is empty.", "ReportRet");
+            }
+            return new ReportTable { Title = title, AsOf = asOf, Columns = columns, Rows = rows };
+        }
+
+        /// <summary>"As of December 12, 2026" → "2026-12-12" (subtitle date), else null.</summary>
+        private static string? ParseReportAsOf(string? subtitle)
+        {
+            if (string.IsNullOrWhiteSpace(subtitle)) return null;
+            var s = subtitle.Trim();
+            if (s.StartsWith("As of ", StringComparison.OrdinalIgnoreCase)) s = s["As of ".Length..].Trim();
+            return DateTime.TryParseExact(s, "MMMM d, yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+                ? d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+                : null;
         }
 
         private static bool IsDataRow(string type) =>
@@ -214,7 +296,7 @@ public static partial class QbXmlMapper
             for (var i = 0; i < table.Columns.Count; i++)
             {
                 var n = Slug.NormalizeNameKey(table.Columns[i]);
-                if (n is "current" or "1-30" or "31-60" or "61-90" or "over 90" or "91+" or "1 - 30" or "31 - 60" or "61 - 90")
+                if (n is "current" or "1-30" or "31-60" or "61-90" or "over 90" or "91+" or "> 90" or ">90" or "1 - 30" or "31 - 60" or "61 - 90")
                 {
                     bucketIdxs.Add(i);
                 }

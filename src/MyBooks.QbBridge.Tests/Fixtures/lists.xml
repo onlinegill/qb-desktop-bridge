@@ -65,13 +65,13 @@
         <IncomeAccountRef><ListID>Acc-Income</ListID><FullName>Consulting Income</FullName></IncomeAccountRef>
         <TaxCodeRef><ListID>TaxCode-Tax</ListID><FullName>Tax</FullName></TaxCodeRef>
       </ServiceItemRet>
-      <InventoryItemRet>
+      <ItemInventoryRet>
         <ListID>Item-Inv</ListID><Name>Standard Widget</Name><FullName>Standard Widget</FullName>
         <SalesPrice>10.00</SalesPrice><PurchaseCost>5.00</PurchaseCost>
         <IncomeAccountRef><ListID>Acc-Income</ListID><FullName>Consulting Income</FullName></IncomeAccountRef>
         <ExpenseAccountRef><ListID>Acc-COGS</ListID><FullName>Cost of Goods Sold</FullName></ExpenseAccountRef>
         <AssetAccountRef><ListID>Acc-Inventory</ListID><FullName>Inventory Asset</FullName></AssetAccountRef>
-      </InventoryItemRet>
+      </ItemInventoryRet>
       <NonInventoryItemRet>
         <ListID>Item-NonInv</ListID><Name>Delivery Service</Name><FullName>Delivery Service</FullName>
         <SalesPrice>25.00</SalesPrice><PurchaseCost>15.00</PurchaseCost>

@@ -171,10 +171,15 @@ public static partial class QbXmlMapper
             return _b.Build();
         }
 
+        // Both naming conventions: QB 24 responses use ItemInventoryRet /
+        // ItemServiceRet / …; older/other SDK surfaces use InventoryItemRet
+        // / ServiceItemRet (the Collected names MapItemType tolerates both).
         private static readonly string[] ItemElementNames =
         {
+            "ItemInventoryRet", "ItemNonInventoryRet", "ItemServiceRet", "ItemOtherChargeRet",
+            "ItemDiscountRet", "ItemPaymentRet", "ItemSalesTaxRet", "ItemGroupRet", "InventoryAssemblyRet",
             "ServiceItemRet", "NonInventoryItemRet", "InventoryItemRet", "OtherChargeItemRet",
-            "DiscountItemRet", "PaymentItemRet", "SalesTaxItemRet", "ItemGroupRet", "InventoryAssemblyItemRet",
+            "DiscountItemRet", "PaymentItemRet", "SalesTaxItemRet", "InventoryAssemblyItemRet",
         };
 
         private static List<XElement> SortByFullName(IEnumerable<XElement> els) =>

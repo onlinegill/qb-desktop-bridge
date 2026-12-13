@@ -52,21 +52,48 @@ public static class Exporter
             _ = SafeSingle(session, "company", () => QbXmlRequests.CompanyQuery(), Save, errors, log);
             companyName = QbXmlMapper.ReadCompanyName(rawFiles.Select(r => r.Content));
 
-            var lists = new (string Slug, string Element)[]
+            // Per-type shapes verified against live QuickBooks 24: Account,
+            // Terms and Class reject the iterator entirely (unpaged, small
+            // lists), Customer/Vendor page by iterator attribute with
+            // ActiveStatus All, and items are queried per type — there is
+            // no ItemQueryRq in qbXML.
+            SafeSingle(session, "account",
+                () => QbXmlRequests.UnpagedQuery("AccountQueryRq", "100"),
+                Save, errors, log);
+            foreach (var (slug, element) in new[]
+                     {
+                         ("customer", "CustomerQueryRq"),
+                         ("vendor", "VendorQueryRq"),
+                     })
             {
-                ("account", "AccountQueryRq"),
-                ("customer", "CustomerQueryRq"),
-                ("vendor", "VendorQueryRq"),
-                ("item", "ItemQueryRq"),
-                ("terms", "TermsQueryRq"),
-                ("class", "ClassQueryRq"),
-            };
-            foreach (var (slug, element) in lists)
-            {
+                var el = element;
                 RunPaged(session, slug,
-                    iteratorId => QbXmlRequests.ListQuery(element, settings.PageSize, iteratorId),
+                    iteratorId => QbXmlRequests.ListQuery(el, settings.PageSize, iteratorId, activeAll: true),
                     Save, errors, log);
             }
+            foreach (var (slug, element) in new[]
+                     {
+                         ("item-inventory", "ItemInventoryQueryRq"),
+                         ("item-noninventory", "ItemNonInventoryQueryRq"),
+                         ("item-service", "ItemServiceQueryRq"),
+                         ("item-othercharge", "ItemOtherChargeQueryRq"),
+                         ("item-discount", "ItemDiscountQueryRq"),
+                     })
+            {
+                var el = element;
+                RunPaged(session, slug,
+                    iteratorId => QbXmlRequests.ListQuery(el, settings.PageSize, iteratorId),
+                    Save, errors, log);
+            }
+            SafeSingle(session, "terms",
+                () => QbXmlRequests.UnpagedQuery("TermsQueryRq", "9"),
+                Save, errors, log);
+            SafeSingle(session, "class",
+                () => QbXmlRequests.UnpagedQuery("ClassQueryRq", "1"),
+                Save, errors, log);
+            SafeSingle(session, "item-sales-tax",
+                () => QbXmlRequests.UnpagedQuery("ItemSalesTaxQueryRq", "201"),
+                Save, errors, log);
 
             if (!settings.ListsOnly)
             {
@@ -98,18 +125,18 @@ public static class Exporter
                 }
             }
 
-            // Check figures (also for lists-only exports).
-            foreach (var (slug, reportId) in new[]
-                     {
-                         ("trial-balance", "TrialBalance"),
-                         ("ar-aging", "ARAgingSummary"),
-                         ("ap-aging", "APAgingSummary"),
-                     })
-            {
-                SafeSingle(session, slug,
-                    () => QbXmlRequests.ReportQuery(reportId, settings.FromDate, settings.ToDate),
-                    Save, errors, log);
-            }
+            // Check figures (also for lists-only exports). qbXML has no
+            // ReportQueryRq: Trial Balance is a General Summary report,
+            // aging is its own AgingReportQueryRq (verified shapes).
+            SafeSingle(session, "trial-balance",
+                () => QbXmlRequests.TrialBalanceQuery(settings.FromDate, settings.ToDate),
+                Save, errors, log);
+            SafeSingle(session, "ar-aging",
+                () => QbXmlRequests.AgingQuery("ARAgingSummary", settings.ToDate),
+                Save, errors, log);
+            SafeSingle(session, "ap-aging",
+                () => QbXmlRequests.AgingQuery("APAgingSummary", settings.ToDate),
+                Save, errors, log);
         }
         finally
         {
